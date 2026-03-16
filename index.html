@@ -86,5 +86,64 @@
             </button>
         </article>
     </main>
+
+    <script>
+        // ============================================
+        // DOM Element Selection
+        // ============================================
+        const mainContainer = document.getElementById('appMain');
+        const colorDisplay = document.getElementById('colorBox');
+        const actionButton = document.getElementById('generateBtn');
+
+        // ============================================
+        // Initialize with the starting color
+        // ============================================
+        mainContainer.style.backgroundColor = '#dbf4e4';
+
+        // ============================================
+        // Helper Functions
+        // ============================================
+        const generateRandomIndex = (maxLimit) => Math.floor(Math.random() * maxLimit);
+
+        // Create array of valid hex digits (0-9 and A-F)
+        const hexDigits = (() => {
+            const digits = [];
+            // Add numbers 0-9
+            for (let num = 0; num <= 9; num++) {
+                digits.push(num.toString());
+            }
+            // Add letters A-F
+            const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+            digits.push(...letters);
+            return digits;
+        })();
+
+        // ============================================
+        // Main Color Generation Logic
+        // ============================================
+        const generateRandomColor = () => {
+            let colorCode = '#';
+            
+            // Build 6-character hex code
+            for (let position = 0; position < 6; position++) {
+                const randomPosition = generateRandomIndex(hexDigits.length);
+                colorCode += hexDigits[randomPosition];
+            }
+            
+            return colorCode;
+        };
+
+        // ============================================
+        // Event Handler
+        // ============================================
+        const handleColorGeneration = () => {
+            const newColor = generateRandomColor();
+            mainContainer.style.backgroundColor = newColor;
+            colorDisplay.textContent = newColor;
+        };
+
+        // Attach event listener to button
+        actionButton.addEventListener('click', handleColorGeneration);
+    </script>
 </body>
 </html>
